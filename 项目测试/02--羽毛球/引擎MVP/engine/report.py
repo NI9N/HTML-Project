@@ -73,9 +73,9 @@ def build_html(r):
 
     ratings_html = ""
     if primary:
-        ratings_html += rating_block(primary, "#34d399")
+        ratings_html += rating_block(primary, "#22D3EE")
     if secondary:
-        ratings_html += rating_block(secondary, "#fb923c")
+        ratings_html += rating_block(secondary, "#FBBF24")
 
     # 评语
     coach_html = ""
@@ -165,50 +165,53 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <style>
-:root{{--bg:#0b1210;--card:#101b16;--line:#1e2e27;--ink:#eef6f1;--sub:#9db3a8;--green:#34d399;--orange:#fb923c}}
+:root{{--bg0:#0B1B34;--bg1:#12284D;--card:#0E2038;--card2:#13294A;--line:rgba(34,211,238,.18);--ink:#EAF4FF;--sub:#9FB4D0;--cyan:#22D3EE;--lime:#A3E635;--amber:#FBBF24}}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
-.wrap{{max-width:860px;margin:0 auto;padding:24px 16px 60px}}
+body{{background:radial-gradient(900px 500px at 85% -10%,#14315C 0%,transparent 60%),linear-gradient(180deg,#12284D 0%,#0B1B34 520px);color:var(--ink);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}}
+.wrap{{max-width:860px;margin:0 auto;padding:26px 16px 60px}}
 .top{{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px}}
-.brand{{font-weight:800;font-size:17px;color:var(--green)}}
+.brand{{font-weight:900;font-size:17px;letter-spacing:.5px;color:var(--cyan);text-shadow:0 0 14px rgba(34,211,238,.35)}}
 .meta{{color:var(--sub);font-size:12.5px}}
-h1{{font-size:24px;margin:18px 0 4px}}
-.sub{{color:var(--sub);font-size:13px;margin-bottom:16px}}
-.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}}
-.metric{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}}
-.m-v{{font-size:26px;font-weight:800;color:var(--green)}}
-.m-u{{font-size:12px;font-weight:600;color:var(--sub);margin-left:3px}}
-.m-k{{font-size:12px;color:var(--sub);margin-top:4px}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}}
-.card-title{{font-weight:800;font-size:15px;margin-bottom:12px}}
+h1{{font-size:26px;margin:20px 0 4px;font-weight:900;letter-spacing:1px}}
+.sub{{color:var(--sub);font-size:13px;margin-bottom:18px}}
+.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}}
+.metric{{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 14px;box-shadow:0 12px 28px rgba(4,10,24,.5);overflow:hidden}}
+.metric::after{{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--lime));opacity:.85}}
+.m-v{{font-size:34px;font-weight:900;color:var(--lime);text-shadow:0 0 20px rgba(163,230,53,.28);line-height:1.1}}
+.m-u{{font-size:12px;font-weight:700;color:var(--sub);margin-left:3px}}
+.m-k{{font-size:12px;color:var(--sub);margin-top:6px;letter-spacing:.3px}}
+.card{{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 12px 28px rgba(4,10,24,.45)}}
+.card-title{{font-weight:900;font-size:15px;margin-bottom:12px;color:var(--ink);display:flex;align-items:center;gap:8px}}
+.card-title::before{{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--cyan),var(--lime));display:inline-block}}
 .rating{{border-width:1px;border-style:solid}}
-.rt-head{{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}}
+.rt-head{{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}}
 .rt-scale{{color:var(--sub);font-size:12.5px}}
-.rt-lv{{font-size:19px;font-weight:800}}
-.dim{{margin-top:10px}}
+.rt-lv{{font-size:20px;font-weight:900}}
+.dim{{margin-top:11px}}
 .dim-top{{display:flex;justify-content:space-between;font-size:12.5px}}
-.dim-top b{{color:var(--green)}}
-.bar{{height:6px;background:#0a1410;border-radius:3px;margin:5px 0 4px;overflow:hidden}}
-.bar div{{height:100%;background:var(--green);border-radius:3px}}
+.dim-top b{{color:var(--cyan)}}
+.bar{{height:7px;background:#0A1830;border-radius:4px;margin:6px 0 5px;overflow:hidden}}
+.bar div{{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--lime));box-shadow:0 0 12px rgba(34,211,238,.55)}}
 .dim-c{{color:var(--sub);font-size:12px}}
 .rt-why{{color:var(--sub);font-size:12.5px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}}
 .rt-tips{{margin-top:12px}}
-.rt-tips-t{{font-size:12.5px;color:var(--orange);margin-bottom:6px}}
+.rt-tips-t{{font-size:12.5px;color:var(--amber);font-weight:700;margin-bottom:6px}}
 .rt-tips ul{{padding-left:18px;color:var(--sub);font-size:12.5px}}
 .coach p{{margin:6px 0}}
-.sub-h{{font-weight:800;font-size:13px;margin:14px 0 8px;color:var(--green)}}
-.imp,.drill{{background:#0c1612;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:13px;color:#cfe0d6}}
-.imp-t,.drill-t{{font-weight:700;margin-bottom:4px;color:var(--ink)}}
-.tag{{display:inline-block;background:#0a1410;border:1px solid var(--line);border-radius:6px;color:var(--orange);font-size:11.5px;padding:1px 7px;margin-bottom:4px}}
-.enc{{background:#0a1a12;border:1px solid #16362a;border-radius:12px;padding:12px;margin-top:14px;font-size:14px;color:var(--green)}}
+.sub-h{{font-weight:900;font-size:13px;margin:16px 0 8px;color:var(--cyan)}}
+.imp,.drill{{background:#0A1830;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;font-size:13px;color:#C7D6EA}}
+.imp-t,.drill-t{{font-weight:800;margin-bottom:4px;color:var(--ink)}}
+.tag{{display:inline-block;background:#0A1830;border:1px solid var(--line);border-radius:6px;color:var(--amber);font-size:11.5px;padding:1px 7px;margin-bottom:4px;font-weight:600}}
+.enc{{background:linear-gradient(180deg,#0E2433,#0A1830);border:1px solid rgba(34,211,238,.35);border-radius:12px;padding:12px;margin-top:14px;font-size:14px;color:var(--cyan)}}
 table{{width:100%;border-collapse:collapse;font-size:12.5px}}
-th,td{{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}}
-th{{color:var(--sub);font-weight:600}}
-.shot-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}}
-.shot-grid figure{{background:#0a1410;border:1px solid var(--line);border-radius:12px;overflow:hidden}}
+th,td{{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}}
+th{{color:var(--sub);font-weight:600;letter-spacing:.3px}}
+td:nth-child(3){{color:var(--lime);font-weight:800}}
+.shot-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}}
+.shot-grid figure{{background:#0A1830;border:1px solid var(--line);border-radius:12px;overflow:hidden}}
 .shot-grid img{{width:100%;display:block}}
 .shot-grid figcaption{{font-size:11.5px;color:var(--sub);padding:6px 8px}}
-.foot{{color:#5f6f66;font-size:11.5px;text-align:center;margin-top:28px}}
+.foot{{color:#5F7496;font-size:11.5px;text-align:center;margin-top:30px}}
 @media(max-width:640px){{.grid{{grid-template-columns:repeat(2,1fr)}}}}
 </style>
 </head>
