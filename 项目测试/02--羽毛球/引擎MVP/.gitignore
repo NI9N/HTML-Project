@@ -1,0 +1,12 @@
+# 可再生输出（轨迹/截图/报告）
+outputs/
+
+# 本机路径配置（含绝对路径/UUID）
+Ultralytics/
+
+# API 密钥（本地保留，不入库）
+engine/config.json
+
+# Python 编译缓存
+__pycache__/
+*.pyc
