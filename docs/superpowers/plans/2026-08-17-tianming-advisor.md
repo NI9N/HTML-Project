@@ -173,7 +173,7 @@ cd "E:\Hello World\tianming-advisor"
 npm run chart
 ```
 
-预期：输出 JSON，含 `bazi.pillars`（四柱）、`bazi.shishen`（十神）、`bazi.dayun`（大运，含 startAge/startYear）、`bazi.enrichment`（格局/旺衰）。若 JSON 字段名与预期不同，用 `node engine/calculator/dist/run-chart.js --help` 或读 `engine/calculator/dist/run-chart.js` 源码确认实际字段名后修正 `chart.js` 输出。
+预期：输出 JSON，含 `bazi.siZhu`（四柱，注意实际字段名是 siZhu/shiShen 驼峰式，非 pillars/shishen）、`bazi.shiShen`（十神）、`bazi.dayun`（大运，含 startAge/startYear/endYear）、`bazi.enrichment`（格局/旺衰）。若 JSON 字段名与预期不同，用 `node engine/calculator/dist/run-chart.js --help` 或读 `engine/calculator/dist/run-chart.js` 源码确认实际字段名后修正 `chart.js` 输出。后续 Task 3/4 引用命盘字段时一律用实测名：`bazi.siZhu`、`bazi.shiShen`、`bazi.dayun[].startAge/startYear/endYear`、`bazi.enrichment.格局/旺衰`。
 
 - [ ] **Step 8: 提交**
 
