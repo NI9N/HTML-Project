@@ -11,3 +11,6 @@ hungry-ninja-mobile-viewport.png
 hungry-ninja-mobile.png
 *.zip
 replit-temp/
+
+# 羽毛球引擎（已解耦为独立仓库 badminton-ai-engine）
+项目测试/02--羽毛球/引擎MVP/
