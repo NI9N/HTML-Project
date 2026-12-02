@@ -98,7 +98,7 @@ export function Reviews() {
             data-testid="link-google-reviews"
             className="inline-flex items-center gap-1 text-sm text-white/40 hover:text-white/70 transition-colors mt-2"
           >
-            View on Google Maps <ExternalLink size={12} />
+            {t("reviews.viewOnGoogle")} <ExternalLink size={12} />
           </a>
         </div>
 

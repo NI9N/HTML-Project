@@ -1,8 +1,10 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 
+export type LocalizedName = Record<"en" | "zh" | "ja", string>;
+
 export type CartItem = {
   id: string;
-  name: string;
+  name: LocalizedName;
   price: string;
   priceNum: number;
   qty: number;

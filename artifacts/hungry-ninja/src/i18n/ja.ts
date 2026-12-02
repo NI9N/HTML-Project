@@ -17,6 +17,7 @@ export default {
     fullMenuTitle: "全メニュー",
     fullMenuSubtitle: "本物の丼・ロール・刺身・麺。すべてご注文をいただいてからお作りします。",
     askPrice: "店頭価格",
+    add: "追加",
     disclaimer: "メニューと価格は Hungry Ninja の現在の提供内容に基づいており、変更となる場合があります。在庫はお電話でご確認ください。",
     tags: {
       popular: "人気",
@@ -36,7 +37,20 @@ export default {
   reviews: {
     title: "お客様の声",
     subtitle: "実際にご来店いただいたお客様の声 — Google で 4.6 つ星。",
-    rating: "4.6"
+    rating: "4.6",
+    viewOnGoogle: "Google マップで見る"
+  },
+  cart: {
+    title: "ご注文",
+    openOrder: "注文を開く",
+    item: "品",
+    items: "品",
+    empty: "ご注文はまだありません",
+    emptyHint: "メニューを見て + をタップすると追加できます",
+    priceTbd: "価格未定",
+    total: "合計（目安）",
+    note: "ご来店時にこのリストをスタッフにお見せください。価格は変更になる場合があります。",
+    clear: "注文をクリア"
   },
   reserve: {
     title: "ご予約",
@@ -91,6 +105,8 @@ export default {
     attrParking: "無料駐車場",
     attrCards: "カード・モバイル決済",
     attrAccessible: "車椅子対応",
-    rights: "© 2026 Hungry Ninja. All rights reserved."
+    rights: "© 2026 Hungry Ninja. All rights reserved.",
+    privacy: "プライバシーポリシー",
+    terms: "利用規約"
   }
 };
