@@ -17,6 +17,7 @@ export default {
     fullMenuTitle: "Full Menu",
     fullMenuSubtitle: "Our real bowls, rolls, sashimi and noodles — all made to order.",
     askPrice: "Ask in store",
+    add: "Add",
     disclaimer: "Menu items and prices reflect Hungry Ninja's current offerings and may change. Please call to confirm availability.",
     tags: {
       popular: "Popular",
@@ -36,7 +37,20 @@ export default {
   reviews: {
     title: "What Our Guests Say",
     subtitle: "Real stories from real visitors — 4.6 stars on Google.",
-    rating: "4.6"
+    rating: "4.6",
+    viewOnGoogle: "View on Google Maps"
+  },
+  cart: {
+    title: "My Order",
+    openOrder: "Open order",
+    item: "item",
+    items: "items",
+    empty: "Your order is empty",
+    emptyHint: "Browse the menu and tap + to add items",
+    priceTbd: "Price TBD",
+    total: "Estimated Total",
+    note: "Show this list to your server when you arrive. Prices may vary.",
+    clear: "Clear order"
   },
   reserve: {
     title: "Reserve a Table",

@@ -39,10 +39,16 @@ function getTodayString() {
   return new Date().toISOString().split("T")[0];
 }
 
-function formatDate(dateStr: string) {
+const LOCALES: Record<string, string> = { en: "en-CA", zh: "zh-CN", ja: "ja-JP" };
+
+function localeFor(lang: string) {
+  return LOCALES[lang.split("-")[0]] ?? "en-CA";
+}
+
+function formatDate(dateStr: string, locale: string) {
   if (!dateStr) return "";
   const d = new Date(dateStr + "T12:00:00");
-  return d.toLocaleDateString("en-CA", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  return d.toLocaleDateString(locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
 }
 
 function getCalendarDays(year: number, month: number) {
@@ -55,12 +61,16 @@ function getCalendarDays(year: number, month: number) {
 }
 
 function CalendarPicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { i18n } = useTranslation();
+  const locale = localeFor(i18n.language);
   const today = new Date();
   const [viewYear, setViewYear] = useState(today.getFullYear());
   const [viewMonth, setViewMonth] = useState(today.getMonth());
 
   const days = getCalendarDays(viewYear, viewMonth);
-  const monthName = new Date(viewYear, viewMonth).toLocaleDateString("en-CA", { month: "long", year: "numeric" });
+  const monthName = new Date(viewYear, viewMonth).toLocaleDateString(locale, { month: "long", year: "numeric" });
+  const weekdayFmt = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
+  const weekdays = Array.from({ length: 7 }, (_, i) => weekdayFmt.format(new Date(2023, 0, 1 + i)));
 
   const prevMonth = () => {
     if (viewMonth === 0) { setViewMonth(11); setViewYear(y => y - 1); }
@@ -94,7 +104,7 @@ function CalendarPicker({ value, onChange }: { value: string; onChange: (v: stri
         </button>
       </div>
       <div className="grid grid-cols-7 gap-1 mb-2">
-        {["Su","Mo","Tu","We","Th","Fr","Sa"].map(d => (
+        {weekdays.map(d => (
           <div key={d} className="text-center text-xs text-white/30 font-medium py-1">{d}</div>
         ))}
       </div>
@@ -222,6 +232,8 @@ export default function ReservePage() {
     }
   };
 
+  const locale = localeFor(i18n.language);
+
   const watchedDate = step1Form.watch("date");
   const watchedTime = step1Form.watch("time");
   const watchedPartySize = step1Form.watch("partySize");
@@ -259,7 +271,7 @@ export default function ReservePage() {
             <CheckCircle2 className="w-10 h-10 text-primary" />
           </motion.div>
           <h2 className="font-serif font-black text-4xl text-white mb-3">{t("reserve.successTitle")}</h2>
-          <p className="text-white/60 text-lg mb-2">{formatDate(formData.date ?? "")}</p>
+          <p className="text-white/60 text-lg mb-2">{formatDate(formData.date ?? "", locale)}</p>
           <p className="text-white/60 mb-8">
             {formData.time} · {formData.partySize} {Number(formData.partySize) === 1 ? t("reserve.person") : t("reserve.people")}
           </p>
@@ -430,7 +442,7 @@ export default function ReservePage() {
                 <form onSubmit={handleStep2} className="space-y-5">
                   <div className="bg-white/5 border border-white/10 rounded-xl px-5 py-3 flex items-center gap-4 text-sm text-white/50">
                     <CalendarDays size={14} className="text-primary shrink-0" />
-                    <span>{formatDate(formData.date ?? "")}</span>
+                    <span>{formatDate(formData.date ?? "", locale)}</span>
                     <span className="text-white/20">·</span>
                     <Clock size={14} className="text-primary shrink-0" />
                     <span>{formData.time}</span>
@@ -507,7 +519,7 @@ export default function ReservePage() {
                     </div>
                     <div className="divide-y divide-white/5">
                       {[
-                        { icon: <CalendarDays size={15} />, label: t("reserve.date"), value: formatDate(formData.date ?? "") },
+                        { icon: <CalendarDays size={15} />, label: t("reserve.date"), value: formatDate(formData.date ?? "", locale) },
                         { icon: <Clock size={15} />, label: t("reserve.time"), value: formData.time },
                         { icon: <Users size={15} />, label: t("reserve.partySize"), value: `${formData.partySize} ${Number(formData.partySize) === 1 ? t("reserve.person") : t("reserve.people")}` },
                         { icon: <User size={15} />, label: t("reserve.name"), value: formData.name },

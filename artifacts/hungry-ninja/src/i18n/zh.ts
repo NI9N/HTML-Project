@@ -17,6 +17,7 @@ export default {
     fullMenuTitle: "完整菜单",
     fullMenuSubtitle: "我们真实的盖饭、寿司卷、刺身与面食——均为现点现做。",
     askPrice: "店内询价",
+    add: "添加",
     disclaimer: "菜品与价格依 Hungry Ninja 现行供应为准，可能有所调整，敬请来电确认供应情况。",
     tags: {
       popular: "推荐",
@@ -36,7 +37,20 @@ export default {
   reviews: {
     title: "食客评价",
     subtitle: "来自真实顾客的故事 — 谷歌评分 4.6 星。",
-    rating: "4.6"
+    rating: "4.6",
+    viewOnGoogle: "在 Google 地图上查看"
+  },
+  cart: {
+    title: "我的订单",
+    openOrder: "打开订单",
+    item: "件",
+    items: "件",
+    empty: "订单还是空的",
+    emptyHint: "浏览菜单，点 + 即可把菜品加进来",
+    priceTbd: "价格待定",
+    total: "预估总价",
+    note: "到店时把这份清单出示给服务员即可。价格可能有所变动。",
+    clear: "清空订单"
   },
   reserve: {
     title: "预订座位",
