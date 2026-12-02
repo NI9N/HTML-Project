@@ -105,6 +105,8 @@ export default {
     attrParking: "免费停车场",
     attrCards: "刷卡 / 手机支付",
     attrAccessible: "无障碍入口",
-    rights: "© 2026 Hungry Ninja. 保留所有权利。"
+    rights: "© 2026 Hungry Ninja. 保留所有权利。",
+    privacy: "隐私政策",
+    terms: "服务条款"
   }
 };

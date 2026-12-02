@@ -207,15 +207,17 @@ const SECTIONS: MenuSectionData[] = [
   },
 ];
 
-function AddButton({ name, displayName, price, priceNum }: { name: string; displayName: string; price?: string; priceNum?: number }) {
-  const { t } = useTranslation();
+function AddButton({ names, note, price, priceNum }: { names: Loc; note?: string; price?: string; priceNum?: number }) {
+  const { t, i18n } = useTranslation();
+  const base = i18n.language.split("-")[0];
+  const lang = (["en", "zh", "ja"].includes(base) ? base : "en") as Lang;
   const { addItem, setIsOpen } = useCart();
   const [flash, setFlash] = useState(false);
 
   const handleAdd = () => {
     addItem({
-      id: name.toLowerCase().replace(/[^a-z0-9]/g, "-"),
-      name: displayName,
+      id: [names.en, note, price].filter(Boolean).join(" ").toLowerCase().replace(/[^a-z0-9]/g, "-"),
+      name: names,
       price: price ?? "TBD",
       priceNum: priceNum ?? 0,
     });
@@ -232,7 +234,7 @@ function AddButton({ name, displayName, price, priceNum }: { name: string; displ
           ? "bg-green-500 text-white scale-110"
           : "bg-[#1A1A1A] text-white hover:bg-[#D42B2B] hover:scale-110"
       }`}
-      aria-label={`${t("menu.add")} ${displayName}`}
+      aria-label={`${t("menu.add")} ${names[lang]}`}
     >
       {flash ? <Check size={13} strokeWidth={3} /> : <Plus size={13} strokeWidth={3} />}
     </button>
@@ -289,7 +291,7 @@ export function MenuSection() {
                 </div>
                 <p className="text-[#1A1A1A]/70 text-sm leading-relaxed flex-1">{item.desc[lang]}</p>
                 <div className="mt-4 flex justify-end">
-                  <AddButton name={item.name.en} displayName={item.name[lang]} price={item.price} priceNum={item.priceNum} />
+                  <AddButton names={item.name} price={item.price} priceNum={item.priceNum} />
                 </div>
               </div>
             </div>
@@ -323,7 +325,7 @@ export function MenuSection() {
                         <span className="font-normal text-[#1A1A1A]/40 text-xs whitespace-nowrap shrink-0">{t("menu.askPrice")}</span>
                       )}
                     </div>
-                    <AddButton name={row.name.en} displayName={row.name[lang]} price={row.price} priceNum={row.priceNum} />
+                    <AddButton names={row.name} note={row.note?.en} price={row.price} priceNum={row.priceNum} />
                   </li>
                 ))}
               </ul>

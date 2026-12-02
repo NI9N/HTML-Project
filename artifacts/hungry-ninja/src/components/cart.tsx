@@ -24,7 +24,9 @@ export function CartButton() {
 }
 
 export function CartPanel() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const base = i18n.language.split("-")[0];
+  const lang = (["en", "zh", "ja"].includes(base) ? base : "en") as "en" | "zh" | "ja";
   const { items, updateQty, removeItem, clearCart, total, totalItems, isOpen, setIsOpen } = useCart();
 
   return (
@@ -74,7 +76,7 @@ export function CartPanel() {
                   {items.map((item) => (
                     <li key={item.id} className="bg-white rounded-xl p-4 shadow-sm flex gap-3 items-start">
                       <div className="flex-1 min-w-0">
-                        <p className="font-medium text-[#1A1A1A] text-sm leading-tight">{item.name}</p>
+                        <p className="font-medium text-[#1A1A1A] text-sm leading-tight">{item.name[lang]}</p>
                         <p className="text-[#D42B2B] font-bold text-sm mt-1">
                           {item.priceNum > 0 ? `$${(item.priceNum * item.qty).toFixed(2)}` : t("cart.priceTbd")}
                         </p>

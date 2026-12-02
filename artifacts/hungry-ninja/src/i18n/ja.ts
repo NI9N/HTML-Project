@@ -43,9 +43,9 @@ export default {
   cart: {
     title: "ご注文",
     openOrder: "注文を開く",
-    item: "点",
-    items: "点",
-    empty: "ご注文はまだ空です",
+    item: "品",
+    items: "品",
+    empty: "ご注文はまだありません",
     emptyHint: "メニューを見て + をタップすると追加できます",
     priceTbd: "価格未定",
     total: "合計（目安）",
@@ -105,6 +105,8 @@ export default {
     attrParking: "無料駐車場",
     attrCards: "カード・モバイル決済",
     attrAccessible: "車椅子対応",
-    rights: "© 2026 Hungry Ninja. All rights reserved."
+    rights: "© 2026 Hungry Ninja. All rights reserved.",
+    privacy: "プライバシーポリシー",
+    terms: "利用規約"
   }
 };

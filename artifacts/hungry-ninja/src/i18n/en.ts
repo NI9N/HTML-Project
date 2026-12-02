@@ -105,6 +105,8 @@ export default {
     attrParking: "Free parking lot",
     attrCards: "Cards & mobile pay",
     attrAccessible: "Wheelchair accessible",
-    rights: "© 2026 Hungry Ninja. All rights reserved."
+    rights: "© 2026 Hungry Ninja. All rights reserved.",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service"
   }
 };
