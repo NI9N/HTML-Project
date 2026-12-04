@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check:
+    name: typecheck / build / menu-ids
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # pnpm 10+ 默认不执行依赖的 build script，esbuild 需要在安装后显式 rebuild，
+      # 否则 vite build 会因为 esbuild 二进制缺失直接失败。
+      - name: Rebuild native binaries
+        run: pnpm rebuild esbuild
+
+      - name: Typecheck
+        run: pnpm exec tsc -p artifacts/hungry-ninja/tsconfig.json --noEmit
+
+      - name: Menu id uniqueness
+        run: node scripts/check-menu-ids.mjs
+
+      # vite.config.ts 在加载阶段就要求 PORT / BASE_PATH，缺了会直接 throw。
+      - name: Build
+        working-directory: artifacts/hungry-ninja
+        env:
+          PORT: 3000
+          BASE_PATH: /
+        run: pnpm exec vite build --config vite.config.ts
